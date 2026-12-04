@@ -9,15 +9,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
-          cache-dependency-path: InfernalWastes/pom.xml
-      - run: mvn -B clean package
-        working-directory: InfernalWastes
+      - name: Show repo files
+        run: find . -not -path './.git/*' -type f | head -50
+      - name: Build
+        run: |
+          POM=$(find . -name pom.xml -not -path './.git/*' | head -n 1)
+          if [ -z "$POM" ]; then
+            echo "::error::No pom.xml found anywhere in the repo. Upload the files from inside the InfernalWastes folder, including pom.xml."
+            exit 1
+          fi
+          echo "Building with $POM"
+          mvn -B -f "$POM" clean package
       - uses: actions/upload-artifact@v4
         with:
           name: InfernalWastes
-          path: InfernalWastes/target/InfernalWastes-*.jar
+          path: '**/target/InfernalWastes-*.jar'
