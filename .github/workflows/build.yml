@@ -14,8 +14,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-           - run: mvn -B clean package
-          
+          cache-dependency-path: InfernalWastes/pom.xml
+      - run: mvn -B clean package
         working-directory: InfernalWastes
       - uses: actions/upload-artifact@v4
         with:
