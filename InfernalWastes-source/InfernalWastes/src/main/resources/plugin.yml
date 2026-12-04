@@ -1,0 +1,15 @@
+name: InfernalWastes
+version: '${project.version}'
+main: dev.infernalwastes.InfernalWastesPlugin
+api-version: '1.21'
+load: POSTWORLD
+description: The Infernal Wastes - a hellscape dimension that punishes everyone except its ruler.
+commands:
+  infernal:
+    description: Infernal Wastes admin command
+    usage: /infernal <give|tp|rebuild|crown|embrace>
+    permission: infernalwastes.admin
+permissions:
+  infernalwastes.admin:
+    description: Use /infernal
+    default: op

@@ -1,0 +1,23 @@
+# The Infernal Wastes - configuration
+world-name: infernal_wastes
+
+cooldowns:
+  lantern-seconds: 120            # Hellbound Lantern
+  lantern-upgraded-seconds: 60    # Lantern upgraded with a Heart of Damnation
+  crown-seconds: 45               # Infernal Authority
+
+descent:
+  ring-ticks: 60                  # 3 seconds of fire ring before the ground breaks
+  upgraded-ring-ticks: 30
+
+drops:
+  core-chance: 0.03               # Infernal Core from ordinary hostile mobs in the dimension
+  core-chance-elite: 0.08         # ...from blazes / wither skeletons
+  cinder-from-magma-chance: 0.20  # Cinder Fragment when breaking Magma Blocks in the dimension
+
+loot:
+  heart-chance: 0.10              # Infernal Heart in nether fortress / bastion / ruined portal chests
+  heart-chance-treasure: 0.35     # ...in bastion treasure chests
+
+recipes:
+  lantern: true                   # Allow crafting the base Hellbound Lantern
